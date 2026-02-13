@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   app:
@@ -13,6 +12,19 @@ services:
       - ./logs:/var/log/fastapi
     depends_on:
       - prometheus
+      - postgres
+
+  postgres:
+    image: postgres:15
+    container_name: bd
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
   prometheus:
     image: prom/prometheus:latest
@@ -57,18 +69,20 @@ services:
     depends_on:
       - loki
 
-    # docker-compose.yml
   tempo:
     image: grafana/tempo:latest
     ports:
       - "14268:14268"  # Jaeger
-      - "3200:3200"    # Tempo UI
-    command: [ "-config.file=/etc/tempo.yaml" ]
+      - "4318:4318"    # Tempo UI
+    command: [ "-config.file=/etc/tempo/tempo.yaml" ]
     volumes:
       - ./tempo:/etc/tempo
+      - tempo_data:/var/tempo
 
 volumes:
   prometheus_data:
   grafana_data:
   loki_data:
+  postgres_data:
   prometheus_multiproc:
+  tempo_data:

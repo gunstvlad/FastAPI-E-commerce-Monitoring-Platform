@@ -13,3 +13,13 @@ datasources:
     url: http://loki:3100
     editable: true
     version: 1
+
+  - name: PostgreSQL
+    type: postgres
+    url: postgres:5432
+    database: ecommerce
+    user: postgres
+    secureJsonData:
+      password: "password"
+    jsonData:
+      sslmode: "disable"
