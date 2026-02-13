@@ -1,0 +1,55 @@
+{
+  "dashboard": {
+    "title": "FastAPI Monitoring Dashboard",
+    "panels": [
+      {
+        "title": "HTTP Requests Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total[5m])",
+            "legendFormat": "{{method}} {{endpoint}} {{status}}"
+          }
+        ]
+      },
+      {
+        "title": "Request Latency (95th percentile)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "{{method}} {{endpoint}}"
+          }
+        ]
+      },
+      {
+        "title": "Error Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_errors_total[5m])",
+            "legendFormat": "{{error_type}}"
+          }
+        ]
+      },
+      {
+        "title": "User Registrations",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "user_registrations_total"
+          }
+        ]
+      },
+      {
+        "title": "API Calls by Endpoint",
+        "type": "piechart",
+        "targets": [
+          {
+            "expr": "sum by (endpoint) (rate(api_calls_total[5m]))"
+          }
+        ]
+      }
+    ]
+  }
+}
